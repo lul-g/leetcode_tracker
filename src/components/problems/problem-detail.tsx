@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { categoryOf, customCategories } from "@/lib/categories";
 import { CategoryPicker } from "./category-picker";
+import { TrickCard } from "./trick-card";
 import { DIFFICULTIES, LISTS, type Difficulty } from "@/lib/data";
 import { addDays, daysBetween } from "@/lib/pace";
 import { leetcodeUrl, type Problem } from "@/lib/problems";
@@ -217,6 +218,12 @@ export function ProblemDetail({
             </p>
           )}
         </section>
+
+        <TrickCard
+          slug={problem.slug}
+          note={a.note}
+          onAddToNote={(note) => notes.set(problem.slug, { note })}
+        />
 
         <section className="space-y-2">
           <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
