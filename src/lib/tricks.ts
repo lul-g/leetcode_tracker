@@ -171,4 +171,36 @@ export const TRICKS: Record<string, Trick> = {
     idea: "Window is valid when length − (count of its most frequent char) ≤ k. Keep maxFreq as a high-water mark that is never decreased: it only matters when it grows, so the window never needs to shrink, only slide.",
     cost: "O(n) time, O(26) space",
   },
+  "trapping-rain-water": {
+    idea: "Water above a bar = min(tallest to its left, tallest to its right) − its height. Two pointers with a running max on each side: always process the side with the smaller max, because the other side has a wall at least that tall, so that side's water is already known.",
+    cost: "O(n) time, O(1) space",
+  },
+  "search-in-rotated-sorted-array": {
+    idea: "Binary search where one half of [l, r] is always sorted. If nums[l] ≤ nums[mid] the left half is sorted: go left only if the target lies inside it, else go right. Otherwise mirror it with the right half.",
+    cost: "O(log n) time, O(1) space",
+  },
+  "find-minimum-in-rotated-sorted-array": {
+    idea: "Compare mid to the RIGHT end. If nums[mid] > nums[r] the minimum is to the right (l = mid + 1), else mid could be the minimum (r = mid). Loop while l < r and return nums[l].",
+    cost: "O(log n) time, O(1) space",
+  },
+  "permutation-in-string": {
+    idea: "Fixed-size sliding window of length len(s1). Keep 26 letter counts for the window and for s1, slide one step (add the new char, remove the old one), and check whether the counts match. A 'matches' counter makes each check O(1).",
+    cost: "O(n) time, O(26) space",
+  },
+  "largest-rectangle-in-histogram": {
+    idea: "Monotonic increasing stack of (start index, height). A shorter bar ends every taller bar before it: pop them, area = height × (i − start), and the new bar inherits the earliest popped start. Flush what's left at the end using n as the right edge.",
+    cost: "O(n) time, O(n) space",
+  },
+  "median-of-two-sorted-arrays": {
+    idea: "Binary search the partition on the SMALLER array. Pick i in A and j = (m + n + 1) // 2 − i in B. The split is correct when A[i−1] ≤ B[j] and B[j−1] ≤ A[i] (use ±∞ at the edges). The median comes from the max of the left side, plus the min of the right side if m + n is even.",
+    cost: "O(log min(m, n)) time, O(1) space",
+  },
+  "minimum-window-substring": {
+    idea: "Sliding window with a need-count map and a counter of characters still missing. Expand right until nothing is missing, then shrink left while the window stays valid, recording the shortest. Only count a character as satisfied when its need reaches exactly 0.",
+    cost: "O(n + m) time, O(alphabet) space",
+  },
+  "sliding-window-maximum": {
+    idea: "Monotonic decreasing deque of indices. Before adding i, pop from the back while those values are smaller (they can never be a max again). Pop the front if it has left the window. The front is the max of the current window.",
+    cost: "O(n) time, O(k) space",
+  },
 };
