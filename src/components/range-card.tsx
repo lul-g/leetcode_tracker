@@ -95,7 +95,7 @@ export function RangeCard({
         </CardAction>
       </CardHeader>
 
-      <CardContent className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+      <CardContent className="flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto [scrollbar-gutter:stable]">
         <div className="grid grid-cols-2 gap-2 @lg:grid-cols-4">
           <Stat
             label="Solved"
@@ -136,7 +136,7 @@ export function RangeCard({
           />
         </div>
 
-        <ChartContainer config={config} className="aspect-auto min-h-36 w-full flex-1">
+        <ChartContainer config={config} className="aspect-auto h-36 min-h-36 w-full flex-1 shrink-0 [&_.recharts-wrapper]:!overflow-hidden"
           <BarChart data={stats.buckets} margin={{ top: 4, right: 4, bottom: 0, left: -20 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 4" />
             <XAxis
