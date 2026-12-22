@@ -13,11 +13,11 @@ const GRANT_SQL =
 
 const DB_PROBLEMS: Record<string, { title: string; fix: React.ReactNode }> = {
   missing_table: {
-    title: "The database tables aren't there yet",
+    title: "The database needs an update",
     fix: (
       <>
         In Supabase open the <b>SQL Editor</b> and run the contents of{" "}
-        <code>supabase/schema.sql</code> (run it again after an update; it only adds what&apos;s missing).
+        <code>supabase/schema.sql</code> . It creates what&apos;s missing and leaves your data alone, so it&apos;s safe to run again after an app update.
       </>
     ),
   },

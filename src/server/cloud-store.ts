@@ -280,16 +280,21 @@ function toDb(
         solved_on: v.solvedAt,
         deleted: false,
       };
-    case "notes":
-      return {
-        ...base,
-        note: v.note,
-        needs_review: v.review,
+    case "notes": {
+      const row: DbRow = { ...base, note: v.note, needs_review: v.review, deleted: false };
+      // The newer columns are only sent when they carry something, or when the table already has
+      // them (so a cleared value is cleared). A database that hasn't been updated yet then keeps
+      // syncing everything that doesn't use them.
+      const extras: Record<string, unknown> = {
         review_reason: v.reason ?? null,
         category: v.category ?? null,
         redone: v.redone ?? null,
-        deleted: false,
       };
+      for (const [col, val] of Object.entries(extras)) {
+        if (val !== null || (existing && col in existing)) row[col] = val;
+      }
+      return row;
+    }
     default:
       return { ...base, value: v, deleted: false };
   }
